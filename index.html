@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>翁法罗斯 · 永恒之地 | 崩坏：星穹铁道</title>
+  <style>
+    :root {
+      --void: #04060a;
+      --deep: #090c14;
+      --stone: #141925;
+      --marble: #ece6dc;
+      --marble-dim: #a8a194;
+      --gold: #d4b578;
+      --gold-bright: #f5e2a8;
+      --gold-deep: #8f6f38;
+      --solar: #e8a33d;
+      --violet: #6b5a8a;
+      --teal: #4a7a7a;
+      --crimson: #6e2222;
+      --font-display: "Cinzel", "Times New Roman", "Songti SC", "SimSun", serif;
+      --font-body: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      --font-mono: "Courier New", monospace;
+      --max-w: 1140px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--void); color: var(--marble);
+      font-family: var(--font-body); line-height: 1.9;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--gold-deep); color: var(--void); }
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--void); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 4px; }
+
+    .cosmos-bg {
+      position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(ellipse 65% 50% at 18% 6%, rgba(85, 58, 28, 0.11), transparent 65%),
+        radial-gradient(ellipse 50% 42% at 86% 80%, rgba(58, 48, 78, 0.09), transparent 60%),
+        radial-gradient(ellipse 42% 38% at 50% 108%, rgba(52, 68, 68, 0.08), transparent 60%),
+        var(--void);
+    }
+    .cosmos-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 7% 15%, rgba(255,235,190,0.26) 0%, transparent 100%),
+        radial-gradient(1px 1px at 32% 58%, rgba(255,235,190,0.11) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 56% 24%, rgba(255,225,160,0.28) 0%, transparent 100%),
+        radial-gradient(1px 1px at 74% 82%, rgba(255,235,190,0.08) 0%, transparent 100%),
+        radial-gradient(1px 1px at 91% 9%, rgba(255,225,160,0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 46% 90%, rgba(255,235,190,0.08) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 13% 44%, rgba(190,175,215,0.12) 0%, transparent 100%);
+      opacity: 0.55;
+    }
+    #dust-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.35; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.8rem; }
+
+    /* ===== 导航 ===== */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(4,6,10,0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212,181,120,0.07);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 1.8rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 54px;
+    }
+    .nav-brand {
+      font-family: var(--font-display); font-size: 0.8rem;
+      letter-spacing: 0.16em; color: var(--marble); text-decoration: none;
+    }
+    .nav-brand small {
+      font-family: var(--font-mono); font-size: 0.46rem;
+      letter-spacing: 0.24em; color: var(--gold-deep); display: block; margin-top: -2px;
+    }
+    .nav-links { display: flex; gap: 0.1rem; list-style: none; flex-wrap: wrap; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 0.54rem;
+      letter-spacing: 0.1em; color: var(--marble-dim); text-decoration: none;
+      padding: 0.4rem 0.7rem; transition: color 0.3s, background 0.3s;
+      border-radius: 2px;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-bright); background: rgba(212,181,120,0.06); }
+
+    /* ===== 页面系统 ===== */
+    .page { display: none; padding-top: 54px; min-height: 100vh; }
+    .page.active { display: block; }
+    .page-hero {
+      padding: 4.5rem 0 3.5rem; position: relative; overflow: hidden;
+      border-bottom: 1px solid rgba(212,181,120,0.06);
+    }
+    .page-hero::before {
+      content: ""; position: absolute; top: 50%; left: 50%;
+      width: 78vmin; height: 78vmin; margin: -39vmin 0 0 -39vmin;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,163,61,0.025), transparent 70%);
+      pointer-events: none;
+    }
+    .page-eyebrow {
+      font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.48em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 1rem;
+    }
+    .page-title {
+      font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 400; letter-spacing: 0.07em; line-height: 1.12;
+      color: var(--marble); margin-bottom: 0.4rem;
+    }
+    .page-subtitle {
+      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.32em;
+      color: var(--gold); margin-bottom: 1.4rem;
+    }
+    .page-lead {
+      max-width: 660px; font-size: 0.88rem; color: var(--marble-dim); line-height: 2.08;
+    }
+    .page-lead em { font-style: normal; color: var(--gold-bright); }
+
+    .section { padding: 4rem 0; }
+    .section-label {
+      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.36em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-label::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--gold-deep), transparent); max-width: 120px;
+    }
+    .section-title {
+      font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+      font-weight: 400; letter-spacing: 0.05em; line-height: 1.38;
+      color: var(--marble); margin-bottom: 0.9rem;
+    }
+    .section-title .accent { color: var(--gold-bright); }
+    .section-desc { max-width: 680px; color: var(--marble-dim); font-size: 0.86rem; line-height: 2.02; }
+    .section-desc + .section-desc { margin-top: 0.9rem; }
+    .section-desc strong { color: var(--gold-bright); font-weight: 500; }
+
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+      opacity: 0.22;
+    }
+
+    /* ===== 首页 ===== */
+    .home-hero {
+      min-height: calc(100vh - 54px); display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      position: relative; padding: 5rem 1.8rem 4rem; overflow: hidden;
+    }
+    .ring { position: absolute; top: 50%; left: 50%; border-radius: 50%; pointer-events: none; }
+    .ring.r1 { width: 74vmin; height: 74vmin; margin: -37vmin 0 0 -37vmin; border: 1px solid rgba(212,181,120,0.045); animation: ring-spin 120s linear infinite; }
+    .ring.r2 { width: 102vmin; height: 102vmin; margin: -51vmin 0 0 -51vmin; border: 1px dashed rgba(74,122,122,0.045); animation: ring-spin 180s linear infinite reverse; }
+    .ring.r3 { width: 138vmin; height: 138vmin; margin: -69vmin 0 0 -69vmin; border: 1px solid rgba(107,90,138,0.035); animation: ring-spin 260s linear infinite; }
+    @keyframes ring-spin { to { transform: rotate(360deg); } }
+
+    .home-content { position: relative; z-index: 2; }
+    .home-title {
+      font-family: var(--font-display); font-size: clamp(2.6rem, 7.5vw, 5rem);
+      font-weight: 400; letter-spacing: 0.09em; line-height: 1.05; color: var(--marble);
+      text-shadow: 0 0 90px rgba(212,181,120,0.07), 0 2px 4px rgba(0,0,0,0.5);
+      margin-bottom: 0.25rem;
+    }
+    .home-alias {
+      font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.42em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.8rem;
+    }
+    .home-lead {
+      max-width: 640px; margin: 0 auto 2.5rem; font-size: 0.87rem;
+      color: var(--marble-dim); line-height: 2.12;
+    }
+    .home-lead em { font-style: normal; color: var(--gold-bright); }
+
+    .portal-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+      background: rgba(212,181,120,0.07); border: 1px solid rgba(212,181,120,0.07);
+      max-width: var(--max-w); margin: 0 auto;
+    }
+    .portal {
+      background: var(--deep); padding: 1.7rem 1rem; text-align: center;
+      text-decoration: none; transition: background 0.45s, transform 0.35s;
+      position: relative; overflow: hidden;
+    }
+    .portal:hover { background: var(--stone); transform: translateY(-2px); }
+    .portal-icon {
+      font-family: var(--font-display); font-size: 1.15rem;
+      color: var(--gold-deep); margin-bottom: 0.6rem; line-height: 1;
+      transition: color 0.35s;
+    }
+    .portal:hover .portal-icon { color: var(--gold-bright); }
+    .portal-name {
+      font-family: var(--font-display); font-size: 0.82rem;
+      letter-spacing: 0.08em; color: var(--marble); margin-bottom: 0.15rem;
+    }
+    .portal-sub {
+      font-family: var(--font-mono); font-size: 0.4rem;
+      letter-spacing: 0.14em; color: var(--gold); margin-bottom: 0.6rem;
+    }
+    .portal-text { font-size: 0.64rem; color: var(--marble-dim); line-height: 1.72; }
+
+    /* ===== 泰坦页 ===== */
+    .titan-groups { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 1.8rem; }
+    .titan-group { border: 1px solid rgba(212,181,120,0.07); background: var(--deep); }
+    .titan-group-head {
+      padding: 0.8rem 1.2rem; border-bottom: 1px solid rgba(212,181,120,0.05);
+      display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap;
+    }
+    .titan-group-name { font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.08em; color: var(--gold-bright); }
+    .titan-group-note { font-family: var(--font-mono); font-size: 0.44rem; letter-spacing: 0.16em; color: rgba(236,230,220,0.26); }
+    .titan-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(212,181,120,0.04); }
+    .titan { background: var(--deep); padding: 1rem 1.1rem; transition: background 0.35s; }
+    .titan:hover { background: var(--stone); }
+    .titan-name { font-family: var(--font-display); font-size: 0.84rem; letter-spacing: 0.04em; color: var(--marble); margin-bottom: 0.1rem; }
+    .titan-epithet { font-family: var(--font-mono); font-size: 0.42rem; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 0.35rem; }
+    .titan-desc { font-size: 0.68rem; color: var(--marble-dim); line-height: 1.78; }
+    .titan-heir {
+      margin-top: 0.4rem; font-family: var(--font-mono); font-size: 0.42rem;
+      letter-spacing: 0.06em; color: var(--teal); padding-top: 0.35rem;
+      border-top: 1px solid rgba(212,181,120,0.04);
+    }
+    .titan-state { color: var(--crimson); margin-left: 0.3rem; opacity: 0.8; }
+
+    /* ===== 城邦页 ===== */
+    .city-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; margin-top: 1.8rem; }
+    .city-card {
+      background: var(--deep); border: 1px solid rgba(212,181,120,0.05);
+      padding: 1.4rem 1.3rem; transition: border-color 0.35s, background 0.35s;
+    }
+    .city-card:hover { border-color: rgba(212,181,120,0.18); background: var(--stone); }
+    .city-card.wide { grid-column: span 2; }
+    .city-tag { font-family: var(--font-mono); font-size: 0.42rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.4rem; }
+    .city-name { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.05em; color: var(--marble); margin-bottom: 0.1rem; }
+    .city-titan { font-family: var(--font-mono); font-size: 0.42rem; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 0.7rem; }
+    .city-text { font-size: 0.72rem; color: var(--marble-dim); line-height: 1.82; }
+    .city-detail { margin-top: 0.5rem; font-size: 0.66rem; color: rgba(236,230,220,0.3); font-style: italic; }
+
+    /* ===== 黄金裔页 ===== */
+    .heirs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(212,181,120,0.06); border: 1px solid rgba(212,181,120,0.06); margin-top: 1.2rem; }
+    .heir { background: var(--deep); padding: 1.5rem 1.2rem; transition: background 0.35s; }
+    .heir:hover { background: var(--stone); }
+    .heir.is-variable { background: linear-gradient(180deg, rgba(20,25,37,0.92), rgba(9,12,20,0.95)); }
+    .heir-flame { font-family: var(--font-mono); font-size: 0.4rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--solar); margin-bottom: 0.35rem; }
+    .heir:nth-child(2) .heir-flame { color: #c97a5a; }
+    .heir:nth-child(3) .heir-flame { color: #8a7aaa; }
+    .heir:nth-child(4) .heir-flame { color: #6a9a9a; }
+    .heir:nth-child(5) .heir-flame { color: #b8a060; }
+    .heir:nth-child(6) .heir-flame { color: #9a6a7a; }
+    .heir:nth-child(7) .heir-flame { color: #7a8aa0; }
+    .heir.is-variable .heir-flame { color: var(--teal); }
+    .heir-name { font-family: var(--font-display); font-size: 0.92rem; letter-spacing: 0.05em; color: var(--marble); margin-bottom: 0.1rem; }
+    .heir-title { font-family: var(--font-mono); font-size: 0.42rem; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 0.6rem; }
+    .heir-text { font-size: 0.68rem; color: var(--marble-dim); line-height: 1.82; }
+    .heir-oracle {
+      margin-top: 0.6rem; font-size: 0.64rem; color: rgba(236,230,220,0.28);
+      font-style: italic; line-height: 1.65; padding-top: 0.4rem;
+      border-top: 1px solid rgba(212,181,120,0.04);
+    }
+    .heir-variable-tag {
+      display: inline-block; margin-top: 0.5rem; font-family: var(--font-mono);
+      font-size: 0.4rem; letter-spacing: 0.12em; color: var(--teal);
+      border: 1px solid rgba(74,122,122,0.25); padding: 0.12rem 0.45rem;
+    }
+
+    .heir-note {
+      margin-top: 1.2rem; font-size: 0.68rem; color: rgba(236,230,220,0.2);
+      font-family: var(--font-mono); letter-spacing: 0.03em; line-height: 1.8;
+    }
+
+    /* ===== 白厄页 ===== */
+    .phainon-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2.8rem; align-items: start; margin-top: 1.8rem; }
+    .phainon-side { position: sticky; top: 74px; }
+    .phainon-name { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: 0.06em; color: var(--marble); line-height: 1.1; margin-bottom: 0.15rem; }
+    .phainon-alias { font-family: var(--font-mono); font-size: 0.46rem; letter-spacing: 0.24em; color: var(--solar); margin-bottom: 1rem; }
+    .phainon-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 1.2rem; }
+    .phainon-tags span { font-family: var(--font-mono); font-size: 0.42rem; letter-spacing: 0.06em; padding: 0.2rem 0.55rem; border: 1px solid rgba(212,181,120,0.12); color: var(--marble-dim); }
+    .phainon-quote { font-size: 0.76rem; color: var(--marble-dim); line-height: 1.95; font-style: italic; border-left: 1px solid var(--gold-deep); padding-left: 0.9rem; }
+    .phainon-quote strong { color: var(--gold-bright); font-style: normal; font-weight: 500; }
+
+    .phainon-body { font-size: 0.8rem; color: var(--marble-dim); line-height: 2.05; }
+    .phainon-body p + p { margin-top: 1rem; }
+    .phainon-body strong { color: var(--gold-bright); font-weight: 500; }
+
+    .phainon-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid rgba(212,181,120,0.07); margin-top: 1.5rem; }
+    .dual { padding: 1.2rem 1rem; background: rgba(9,12,20,0.7); }
+    .dual:first-child { border-right: 1px solid rgba(212,181,120,0.07); }
+    .dual-tag { font-family: var(--font-mono); font-size: 0.4rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--solar); margin-bottom: 0.25rem; }
+    .dual:last-child .dual-tag { color: var(--violet); }
+    .dual-name { font-family: var(--font-display); font-size: 0.84rem; letter-spacing: 0.04em; color: var(--marble); margin-bottom: 0.35rem; }
+    .dual-text { font-size: 0.68rem; color: var(--marble-dim); line-height: 1.78; }
+
+    .cycle-inline { margin-top: 1.5rem; padding: 1rem 1rem; border: 1px solid rgba(110,34,34,0.14); background: rgba(110,34,34,0.025); display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+    .cycle-num { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.02em; color: var(--gold-bright); white-space: nowrap; }
+    .cycle-note { font-size: 0.66rem; color: var(--marble-dim); line-height: 1.78; flex: 1; min-width: 140px; }
+
+    .voices { margin-top: 1.5rem; border-top: 1px solid rgba(212,181,120,0.06); padding-top: 1rem; }
+    .voice { font-size: 0.72rem; color: var(--marble-dim); line-height: 1.82; padding: 0.35rem 0; }
+    .voice + .voice { border-top: 1px solid rgba(212,181,120,0.035); }
+    .voice-from { font-family: var(--font-mono); font-size: 0.42rem; letter-spacing: 0.1em; color: var(--gold); margin-right: 0.35rem; }
+
+    /* ===== 喜爱页 ===== */
+    .love-section { max-width: 800px; margin: 0 auto; }
+    .love-text {
+      font-size: 0.95rem; color: var(--marble-dim);
+      line-height: 2.2; text-align: justify;
+    }
+    
+    /* 厨力展示画廊 */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+    .gallery img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid rgba(212,181,120,0.15);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      transition: transform 0.4s ease, border-color 0.4s ease;
+      display: block;
+    }
+    .gallery img:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--gold);
+    }
+    .gallery img.long-shot {
+      grid-row: span 2;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== 页脚 ===== */
+    .site-footer {
+      border-top: 1px solid rgba(212,181,120,0.035);
+      padding: 1.4rem 0; text-align: center;
+      font-family: var(--font-mono); font-size: 0.44rem;
+      letter-spacing: 0.12em; color: rgba(236,230,220,0.12);
+    }
+
+    @media (max-width: 900px) {
+      .portal-grid { grid-template-columns: repeat(3, 1fr); }
+      .titan-row { grid-template-columns: 1fr; }
+      .heirs-grid { grid-template-columns: repeat(2, 1fr); }
+      .phainon-layout { grid-template-columns: 1fr; gap: 1.8rem; }
+      .phainon-side { position: static; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery img.long-shot { grid-row: span 1; height: auto; }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { height: auto; padding: 0.4rem 1rem; flex-direction: column; gap: 0.2rem; }
+      .page { padding-top: 82px; }
+      .nav-links a { font-size: 0.48rem; padding: 0.25rem 0.4rem; }
+      .portal-grid { grid-template-columns: repeat(2, 1fr); }
+      .city-grid { grid-template-columns: 1fr; }
+      .city-card.wide { grid-column: span 1; }
+      .heirs-grid { grid-template-columns: 1fr; }
+      .phainon-dual { grid-template-columns: 1fr; }
+      .dual:first-child { border-right: none; border-bottom: 1px solid rgba(212,181,120,0.07); }
+      .home-title { font-size: clamp(2rem, 9vw, 3rem); }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cosmos-bg"></div>
+<canvas id="dust-canvas"></canvas>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand">翁法罗斯<small>AMPHOREUS</small></a>
+    <ul class="nav-links">
+      <li><a href="#home" data-page="home">首页</a></li>
+      <li><a href="#world" data-page="world">世界</a></li>
+      <li><a href="#titans" data-page="titans">泰坦</a></li>
+      <li><a href="#cities" data-page="cities">城邦</a></li>
+      <li><a href="#heirs" data-page="heirs">黄金裔</a></li>
+      <li><a href="#phainon" data-page="phainon">白厄</a></li>
+      <li><a href="#love" data-page="love">喜爱</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== 首页 ==================== -->
+<div class="page active" id="page-home">
+  <header class="home-hero">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="home-content">
+      <div class="page-eyebrow">Amphoreus · 被深空藏匿的永恒之地</div>
+      <h1 class="home-title">翁法罗斯</h1>
+      <div class="home-alias">A World of Titans, Flames, and Borrowed Dawns</div>
+      <p class="home-lead">
+        十二位泰坦创造了它，也定义了它的一切。然后黑潮来了，泰坦开始发疯。
+        如今，只有圣城奥赫玛仍享有黎明，而一群流淌着黄金血的英雄，正踏上一条<em>注定只有一人能走到终点</em>的路。
+        这条路叫逐火之旅，它的终点叫再创世——但再创世的真相，远比预言中写的更冷。
+      </p>
+    </div>
+  </header>
+
+  <div class="container" style="padding-bottom:3.5rem;">
+    <div class="portal-grid">
+      <a href="#world" class="portal">
+        <div class="portal-icon">◈</div><div class="portal-name">世界</div>
+        <div class="portal-sub">The World</div>
+        <div class="portal-text">黑潮、永夜，一个被写定了结局的模拟世界。</div>
+      </a>
+      <a href="#titans" class="portal">
+        <div class="portal-icon">☉</div><div class="portal-name">泰坦</div>
+        <div class="portal-sub">The Titans</div>
+        <div class="portal-text">十二位自火中降生的神明，以及那个被删掉的第十三位。</div>
+      </a>
+      <a href="#cities" class="portal">
+        <div class="portal-icon">▣</div><div class="portal-name">城邦</div>
+        <div class="portal-sub">City-States</div>
+        <div class="portal-text">万邦毗邻的黄金年代，如今大半已沉默。</div>
+      </a>
+      <a href="#heirs" class="portal">
+        <div class="portal-icon">✦</div><div class="portal-name">黄金裔</div>
+        <div class="portal-sub">Chrysos Heirs</div>
+        <div class="portal-text">十二枚火种，十二种背负。没有哪一枚更轻。</div>
+      </a>
+      <a href="#phainon" class="portal">
+        <div class="portal-icon">☼</div><div class="portal-name">白厄</div>
+        <div class="portal-sub">Phainon</div>
+        <div class="portal-text">负火的囚徒。他不是全部，但他站在风暴最近的那一格。</div>
+      </a>
+      <a href="#love" class="portal">
+        <div class="portal-icon">♡</div><div class="portal-name">喜爱</div>
+        <div class="portal-sub">For Phainon</div>
+        <div class="portal-text">厨力展示。不是因为他强，不是因为他惨。</div>
+      </a>
+    </div>
+  </div>
+  <footer class="site-footer">翁法罗斯主题页面 · 崩坏：星穹铁道 · 非官方同人设计</footer>
+</div>
+
+<!-- ==================== 世界页 ==================== -->
+<div class="page" id="page-world">
+  <header class="page-hero">
+    <div class="container">
+      <div class="page-eyebrow">The World</div>
+      <h1 class="page-title">黑潮与永夜之间</h1>
+      <div class="page-subtitle">A DYING WORLD, KEPT ALIVE BY A BORROWED DAWN</div>
+      <p class="page-lead">
+        翁法罗斯是被隐藏于深空之中的特殊星体，由十二位泰坦维系运转。黑潮自天外来袭，令泰坦逐一疯溃，将世界推入永夜。唯有「永恒圣城」奥赫玛，在负世泰坦刻法勒的庇护下，仍安享黎明。
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="section">
+      <div class="section-label">The Calamity</div>
+      <h2 class="section-title">黑潮<span class="accent">，</span>与它真正的名字</h2>
+      <p class="section-desc">
+        黑潮不是“灾难”两个字可以概括的。它扭曲受其影响者，剥夺理性，从潮水中诞生出“黑潮蚀魔”。它逼迫逐火之旅加速，逼迫黄金裔尽快完成再创世——因为一旦黑潮抵达创世涡心，这一轮就结束了。
+      </p>
+      <p class="section-desc">
+        但黑潮的真相远比“天灾”更深。翁法罗斯实际上是“帝皇权杖”内部的<strong>模拟世界</strong>，是“智识”的产物。黑潮是“毁灭方程式”演算的副产品，其能量源头指向星核。所谓的“再创世”，其实是权杖求解毁灭方程、迭代电信号的机制。一旦演算完成，名为<strong>「铁墓」</strong>的绝灭大君将从权杖内部破壳而出，为宇宙带来浩劫。
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section">
+      <div class="section-label">The Truth of Genesis</div>
+      <h2 class="section-title">再创世<span class="accent">，</span>是一场骗局</h2>
+      <p class="section-desc">
+        刻法勒献出火种，留下神谕：十二位英雄将击落失神的泰坦，回收火种，拯救翁法罗斯。通过火种试炼的黄金裔成为“半神”，暂代神职；收集全部火种后，再创世启动。
+      </p>
+      <p class="section-desc">
+        但再创世的本质是：<strong>今世的半神成为下一世的泰坦</strong>，所有人重新来过，而铁墓的演算进度条又往前推了一格。预言说得很清楚——“众人将与一人离别，惟其人将觐见奇迹”。逐火之旅只有一人能活到最后。而在真相层面，那“一人”觐见的“奇迹”，恰恰是铁墓的诞生。
+      </p>
+      <p class="section-desc">
+        黄金战争持续了近一个世纪。旧王朝的孑遗、奥赫玛的女皇<strong>刻律德菈</strong>——执握“律法”火种的黄金裔——召集各邦英雄，发起了<strong>第一次逐火之旅</strong>。那是一次以失败告终的远征，但它印证了一件事：凡人也能够弑杀神明。
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section">
+      <div class="section-label">The Loop</div>
+      <h2 class="section-title">三千万世的<span class="accent">，</span>同一种选择</h2>
+      <p class="section-desc">
+        最初的白厄“卡厄斯兰那”与昔涟识破了来古士的谎言。为了阻止铁墓诞生，他们铸就了一个死循环：卡厄斯兰那杀死昔涟，以此引来记忆星神浮黎的瞥视，让轮回永久循环。
+      </p>
+      <p class="section-desc">
+        此后每一世的白厄，被迫杀死毫不知情的昔日同伴，尽可能收集火种并存入自身，以避免再创世成真。他还会与自己新的轮回之身交手——那位死去的白厄会作为“幸存的自己”复活，重新取回全部记忆与力量。卡厄斯兰那存续最久的躯体最终在大量火种的重压下崩溃，他选择向每一个未来的自己揭示真相，而<strong>每一位白厄在取回全部记忆之后，都做出了与他相同的选择</strong>。
+      </p>
+      <p class="section-desc">
+        当前的逐火之旅，是第<strong>33550336</strong>次轮回。而在这一次，开拓者踏入了翁法罗斯——一个不属于权杖演算的变数。
+      </p>
+    </section>
+  </div>
+  <footer class="site-footer">翁法罗斯 · 世界 · 非官方同人设计</footer>
+</div>
+
+<!-- ==================== 泰坦页 ==================== -->
+<div class="page" id="page-titans">
+  <header class="page-hero">
+    <div class="container">
+      <div class="page-eyebrow">The Titans</div>
+      <h1 class="page-title">自火中降生的十二位<span style="color:var(--gold-bright);">，</span><br>与那个被删掉的名字</h1>
+      <div class="page-subtitle">TWELVE TITANS, FOUR TRIADS — AND THE THIRTEENTH</div>
+      <p class="page-lead">
+        泰坦是翁法罗斯的“土著神明”，有实体，有神职，也有情绪和缺陷。它们自火中降生：三者编织命运，三者开辟天地，三者捏塑生命，三者引渡灾祸。火种回归创世涡心，便会触发创世重启。而在十二位原初泰坦之外，模拟最初还预测了第十三位——创世之泰坦德谬歌，在被写入神谕之前，就已经被从演算里删掉了。
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="section">
+      <div class="titan-groups">
+
+        <div class="titan-group">
+          <div class="titan-group-head"><span class="titan-group-name">支柱三泰坦</span><span class="titan-group-note">开辟天地 · 世界的骨架</span></div>
+          <div class="titan-row">
+            <div class="titan">
+              <div class="titan-name">艾格勒</div><div class="titan-epithet">天空 · 晨昏之眼</div>
+              <p class="titan-desc">睁眼时世界迎来光明，闭眼时世界陷入黑暗。浮空要塞“晨昏之眼”曾是它的神体栖居之地，后被阳雷骑士弑杀。<span class="titan-state">已陨落</span></p>
+              <div class="titan-heir">半神 · 风堇 / 雅辛忒丝</div>
+            </div>
+            <div class="titan">
+              <div class="titan-name">吉奥里亚</div><div class="titan-epithet">大地 · 磐岩之脊</div>
+              <p class="titan-desc">所有山脉都曾是它的化身，体积最大，也最温和善良。山之民与大地兽皆是它的造物。眷属“荒笛”弑杀发狂的它，接过支撑大地的火种。<span class="titan-state">已陨落</span></p>
+              <div class="titan-heir">半神 · 丹恒 / 荒笛（外来变量继承）</div>
+            </div>
+            <div class="titan">
+              <div class="titan-name">法吉娜</div><div class="titan-epithet">海洋 · 满溢之杯</div>
+              <p class="titan-desc">司掌大海与风暴，也是蜜酿与宴会的主人。斯缇科西亚曾为它而建，如今已成死城。<span class="titan-state">已陨落</span></p>
+              <div class="titan-heir">半神 · 海瑟音 / 海列屈拉</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="titan-group">
+          <div class="titan-group-head"><span class="titan-group-name">创生三泰坦</span><span class="titan-group-note">捏塑生命 · 赋予世界意义</span></div>
+          <div class="titan-row">
+            <div class="titan">
+              <div class="titan-name">墨涅塔</div><div class="titan-epithet">浪漫 · 黄金之茧</div>
+              <p class="titan-desc">象征美与爱，形象常为一只蝶翼雕琢黄金纹路的蝴蝶。阿格莱雅继承的正是它的火种。</p>
+              <div class="titan-heir">半神 · 阿格莱雅</div>
+            </div>
+            <div class="titan">
+              <div class="titan-name">刻法勒</div><div class="titan-epithet">负世 · 全世之座</div>
+              <p class="titan-desc">被赋予背负生命的责任，舍弃统御全世的王座，只为给人间留下一丝光明。它也是<strong>唯一能保留上一次轮回记忆的泰坦</strong>，因为“负世”就是背负世界所有的记忆。<span class="titan-state">长眠</span></p>
+              <div class="titan-heir">火种承载者 · 白厄 / 卡厄斯兰那</div>
+            </div>
+            <div class="titan">
+              <div class="titan-name">瑟希斯</div><div class="titan-epithet">理性 · 裂分之枝</div>
+              <p class="titan-desc">以巨圣树形象降临。那刻夏将它的火种炼入体内，换来了十五天的余生。<span class="titan-state">已陨落</span></p>
+              <div class="titan-heir">半神 · 那刻夏 / 阿那克萨戈拉斯</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="titan-group">
+          <div class="titan-group-head"><span class="titan-group-name">灾厄三泰坦</span><span class="titan-group-note">引渡灾祸 · 世界疼痛的来源</span></div>
+          <div class="titan-row">
+            <div class="titan">
+              <div class="titan-name">扎格列斯</div><div class="titan-epithet">诡计 · 翻飞之币</div>
+              <p class="titan-desc">热爱制造分歧、戏耍众神。赛法利娅是它的黄金裔，会在巴特鲁斯的掩护下掉包火种。<span class="titan-state">已陨落</span></p>
+              <div class="titan-heir">半神 · 赛法利娅 / 赛飞儿</div>
+            </div>
+            <div class="titan">
+              <div class="titan-name">尼卡多利</div><div class="titan-epithet">纷争 · 天谴之矛</div>
+              <p class="titan-desc">向众神宣战，令世间陷入纷争。悬锋城曾尊崇它，如今它是一具腐化泰坦。白厄、万敌、主角与丹恒联手击败了它。<span class="titan-state">已陨落</span></p>
+              <div class="titan-heir">半神 · 万敌 / 迈德漠斯</div>
+            </div>
+            <div class="titan">
+              <div class="titan-name">塞纳托斯</div><div class="titan-epithet">死亡 · 灰黯之手</div>
+              <p class="titan-desc">掌船接引无处安息的灵魂。在冥界，遐蝶找到了它——也是她上一世的妹妹玻吕茜亚。<span class="titan-state">已陨落</span></p>
+              <div class="titan-heir">半神 · 遐蝶</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="titan-group">
+          <div class="titan-group-head"><span class="titan-group-name">命运三泰坦</span><span class="titan-group-note">编织命运 · 过去、现在与未来</span></div>
+          <div class="titan-row">
+            <div class="titan">
+              <div class="titan-name">欧洛尼斯</div><div class="titan-epithet">岁月 · 永夜之帷</div>
+              <p class="titan-desc">梳理岁月的脉络，让万物得以流转。哀丽秘榭受它的庇护而遗落世外。长夜月是隐匿「岁月」火种的黄金裔。<span class="titan-state">状态不明</span></p>
+              <div class="titan-heir">黄金裔 · 长夜月 / Evernight</div>
+            </div>
+            <div class="titan">
+              <div class="titan-name">塔兰顿</div><div class="titan-epithet">律法 · 公正之秤</div>
+              <p class="titan-desc">为万物指定逻辑与法。刻律德菈继承的正是它的权能，以此开启第一次逐火之旅。<span class="titan-state">状态不明</span></p>
+              <div class="titan-heir">半神 · 刻律德菈 / 凯撒</div>
+            </div>
+            <div class="titan">
+              <div class="titan-name">雅努斯</div><div class="titan-epithet">门径 · 万径之门</div>
+              <p class="titan-desc">知晓一切通路的存在与终点。缇宝是缇里西庇俄丝分裂后仅存的三位一体，借助百界门在世间奔走。<span class="titan-state">状态不明</span></p>
+              <div class="titan-heir">半神 · 缇里西庇俄丝 / 缇宝</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="titan-group" style="border-color:rgba(212,181,120,0.14);">
+          <div class="titan-group-head" style="border-bottom-color:rgba(212,181,120,0.1);">
+            <span class="titan-group-name" style="color:var(--gold-bright);">第十三泰坦 · 创世</span>
+            <span class="titan-group-note">被剔除的演算 · 翁法罗斯之心 · 无名泰坦大墓</span>
+          </div>
+          <div class="titan-row" style="grid-template-columns: 1fr;">
+            <div class="titan" style="padding:1.6rem 1.5rem; background: linear-gradient(180deg, rgba(20,25,37,0.95), rgba(9,12,20,0.98));">
+              <div class="titan-name" style="font-size:1rem;">德谬歌 · Demiurge</div>
+              <div class="titan-epithet" style="color:var(--gold-bright);">创世 · 翁法罗斯之心 · 第十三泰坦 · 最初的智种</div>
+
+              <p class="titan-desc" style="font-size:0.78rem; line-height:2; margin-top:0.6rem;">
+                德谬歌是权杖δ-me13最初的演算目标——哺育“自我”的生命形态，被称为“翁法罗斯之心”，也是世界的核心意识。来古士为了培育铁墓，用星核引爆权杖的核心层，将德谬歌从实验中移除。她并未消亡，而是变成了一片空无的“空白数据”。
+              </p>
+              <p class="titan-desc" style="font-size:0.78rem; line-height:2; margin-top:0.6rem;">
+                此后每一次轮回，昔涟都将逐火之旅的“英雄史诗”注入那片空白。三千余万次讲述，德谬歌从记忆中学会了什么是“爱”，生发出自己的意识。她以<strong>“迷迷”</strong>的形态陪在开拓者身边，在无名泰坦大墓取回记忆后，以“昔涟”之名归来。
+              </p>
+              <p class="titan-desc" style="font-size:0.78rem; line-height:2; margin-top:0.6rem;">
+                铁墓之战中，德谬歌受不可数的记忆滋养成为无漏净子，踏上回望的旅程，闭合翁法罗斯的因果，锚定铁墓陨落的事实。她自身与权杖一同消陨，心识在时间的起点化为PhiLia093；以她的“自我”为摇篮，新生的翁法罗斯从忆域中诞生。
+              </p>
+
+              <div class="titan-heir" style="margin-top:0.8rem; color:var(--teal); border-top-color:rgba(212,181,120,0.1);">
+                神权 · 创世 / 翁法罗斯之心 &nbsp;|&nbsp; 状态 · 已从实验演算中移除，长眠后以“昔涟 / 迷迷”归来
+              </div>
+              <div style="margin-top:0.5rem; color:var(--gold); font-family:var(--font-mono); font-size:0.44rem; letter-spacing:0.08em;">
+                “汝将收梢于花开时，一如终结诞下起始。”
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p style="margin-top:1.2rem; font-size:0.68rem; color:rgba(236,230,220,0.2); font-family:var(--font-mono); letter-spacing:0.03em; line-height:1.8;">
+        十二位原初泰坦的力量源自“创世涡心”的火种；德谬歌的力量源自她自身——翁法罗斯之心。她不在四组体系之内，因为她在体系被写定之前，就已经被删掉了。
+      </p>
+    </section>
+  </div>
+  <footer class="site-footer">翁法罗斯 · 泰坦 · 非官方同人设计</footer>
+</div>
+
+<!-- ==================== 城邦页 ==================== -->
+<div class="page" id="page-cities">
+  <header class="page-hero">
+    <div class="container">
+      <div class="page-eyebrow">City-States</div>
+      <h1 class="page-title">万邦毗邻，如今大半已沉默</h1>
+      <div class="page-subtitle">SEVEN CITIES, ONE LAST LIGHT</div>
+      <p class="page-lead">
+        翁法罗斯的社会曾长期繁荣昌盛，大地上万邦毗邻。如今绝大多数都已被黑潮吞没。七座城邦仍留有清晰的轮廓——每一座都曾信奉一位泰坦，也都曾有过自己的黎明。
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="section">
+      <div class="city-grid">
+        <div class="city-card">
+          <div class="city-tag">永恒圣城 · 最后的永昼</div>
+          <div class="city-name">奥赫玛</div>
+          <div class="city-titan">负世之泰坦 · 刻法勒</div>
+          <p class="city-text">黑潮永夜中唯一仍安享黎明的城邦。黄金裔在此集结，逐火之旅从这里出发。半神议院“黎明云崖”是它的政治与信仰中心。</p>
+          <div class="city-detail">“唯有此处，安享黎明笼罩的安逸。”</div>
+        </div>
+        <div class="city-card">
+          <div class="city-tag">蛮都 · 尚战之邦</div>
+          <div class="city-name">悬锋城</div>
+          <div class="city-titan">纷争之泰坦 · 尼卡多利</div>
+          <p class="city-text">崇尚荣耀与战死。万敌是这里的王储，他的王储身份从一开始就是一道诅咒。他在悬锋城独自殿后，拖住了盗火行者。</p>
+          <div class="city-detail">“浴血战端”</div>
+        </div>
+        <div class="city-card">
+          <div class="city-tag">千门之城 · 神谕废墟</div>
+          <div class="city-name">雅努萨波利斯</div>
+          <div class="city-titan">门径之泰坦 · 雅努斯</div>
+          <p class="city-text">朝圣者的终点，神谕曾在此响彻。灾厄过后只剩神殿骨架。缇宝是从这里走出去的圣女，手里还拿着家乡的纺锤。</p>
+          <div class="city-detail">“命运重渊”</div>
+        </div>
+        <div class="city-card">
+          <div class="city-tag">贤者之乡 · 呓语密林</div>
+          <div class="city-name">神悟树庭</div>
+          <div class="city-titan">理性之泰坦 · 瑟希斯</div>
+          <p class="city-text">学识曾在此生长。那刻夏在这里创立“智种学派”，也是白厄和遐蝶的老师。黑潮袭击时，他留守至灵魂四分五裂后死去。</p>
+          <div class="city-detail">“诞生哲人的摇床。”</div>
+        </div>
+        <div class="city-card">
+          <div class="city-tag">海畔明珠 · 死城</div>
+          <div class="city-name">斯缇科西亚</div>
+          <div class="city-titan">海洋之泰坦 · 法吉娜</div>
+          <p class="city-text">曾是虹彩与洋流环绕的海滨城邦，蜜酿不断续杯。后来沉入亡灵国度的阴影。海瑟音——海妖一族的公主——上岸时，发现目的地已成死城。</p>
+          <div class="city-detail">“醉与梦的海滨之城。”</div>
+        </div>
+        <div class="city-card">
+          <div class="city-tag">雪城 · 死亡的门槛</div>
+          <div class="city-name">哀地里亚</div>
+          <div class="city-titan">死亡之泰坦 · 塞纳托斯</div>
+          <p class="city-text">翁法罗斯全域最珍视生命的圣地。遐蝶曾在此担任“督战圣女”，触碰即赐死，人们尊敬她，也畏惧她。</p>
+          <div class="city-detail">“死亡侍者”的故乡。</div>
+        </div>
+        <div class="city-card wide">
+          <div class="city-tag">边陲 · 遗落世外 · 受永夜之帷庇护</div>
+          <div class="city-name">哀丽秘榭</div>
+          <div class="city-titan">无泰坦 · 麦田、风车与海滨</div>
+          <p class="city-text">白厄在这里长大，在这里幻想成为英雄。后来故乡被黑衣剑士摧毁，父母为救他而死。在永劫回归中，昔涟留下的仪式剑将白厄送回这里——一个由记忆构建的虚构空间。他在这里见到了自己心中的英雄，怀着对未来的约定离开。它是整个翁法罗斯最安静的一页，也是所有故事开始之前的样子。</p>
+          <div class="city-detail">“那在田野中奔跑的，向着太阳欢笑的孩子。”</div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer class="site-footer">翁法罗斯 · 城邦 · 非官方同人设计</footer>
+</div>
+
+<!-- ==================== 黄金裔页 ==================== -->
+<div class="page" id="page-heirs">
+  <header class="page-hero">
+    <div class="container">
+      <div class="page-eyebrow">Chrysos Heirs</div>
+      <h1 class="page-title">流淌黄金之血的，是一群人</h1>
+      <div class="page-subtitle">TWELVE FLAMES, TWELVE BURDENS</div>
+      <p class="page-lead">
+        黄金裔是刻法勒神谕选中的救世英雄，流淌着金色神血。通过火种试炼者擢升为“半神”，每一位半神都会得到一道关于自身结局的神谕预言。而半神，将在下一次的轮回中成为新世界的泰坦。十二枚火种，十二种背负。白厄是其中之一——但他不是全部。
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="section">
+      <div class="heirs-grid">
+
+        <div class="heir">
+          <div class="heir-flame">「浪漫」火种 · 墨涅塔</div>
+          <div class="heir-name">阿格莱雅</div>
+          <div class="heir-title">黄金的织者 · 逐火之旅的召集者</div>
+          <p class="heir-text">奥赫玛的改衣师，用金线编织命运，也编织逐火之旅的框架。后来她被反对组织“清洗者”所杀，白厄接替了她的位置。</p>
+          <div class="heir-oracle">“汝将最后一次沐浴，在温热耀眼的黄金中。”</div>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「纷争」火种 · 尼卡多利</div>
+          <div class="heir-name">万敌 · 迈德漠斯</div>
+          <div class="heir-title">亡国的王储 · 不死之身</div>
+          <p class="heir-text">悬锋城的皇室血脉。幼年被预言将杀死父亲，被流放冥河，母亲以性命将他救回。逐火之旅尽头，他赶到拖住盗火行者。</p>
+          <div class="heir-oracle">“终有一日，汝将背后负创而死。”</div>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「死亡」火种 · 塞纳托斯</div>
+          <div class="heir-name">遐蝶</div>
+          <div class="heir-title">死荫的侍女 · 冥河的女儿</div>
+          <p class="heir-text">她的触碰会夺走生命。在冥界，她找到了塞纳托斯——也是她上一世的妹妹玻吕茜亚。</p>
+          <div class="heir-oracle">“花海尽头，生者的魂灵将温暖汝之指尖……相拥过后，便是永恒的离别。”</div>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「天空」火种 · 艾格勒</div>
+          <div class="heir-name">风堇 · 雅辛忒丝</div>
+          <div class="heir-title">摇光的医师 · 守望天空</div>
+          <p class="heir-text">昏光庭院的首席护理师。最终在彩虹桥的尽头将自己融刻于天象壁画，与艾格勒融为一体。以身补天。</p>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「理性」火种 · 瑟希斯</div>
+          <div class="heir-name">那刻夏 · 阿那克萨戈拉斯</div>
+          <div class="heir-title">歿世的学士 · 渎神者</div>
+          <p class="heir-text">神悟树庭七贤人之一，白厄和遐蝶的老师。推理出了“今世的泰坦即前世的黄金裔”。最终在创世涡心自掏火种，躯体消殒。</p>
+          <div class="heir-oracle">“找出人与神究竟为何物。”</div>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「诡计」火种 · 扎格列斯</div>
+          <div class="heir-name">赛法利娅 · 赛飞儿</div>
+          <div class="heir-title">捷足的羁客 · 诡计的半神</div>
+          <p class="heir-text">会在巴特鲁斯的掩护下掉包火种，让白厄在数百次轮回之后才认识到“诡计”的真正含义。在一个所有人都一本正经走向毁灭的世界里，有时只有“不正经”的人才能找到第三条路。</p>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「海洋」火种 · 法吉娜</div>
+          <div class="heir-name">海瑟音 · 海列屈拉</div>
+          <div class="heir-title">奏浪的剑骑 · 清洗「海洋」火种的黄金裔</div>
+          <p class="heir-text">大海的女儿，本名海列屈拉。曾是法吉娜王国的海妖一族公主。黑潮让族群消失，她化为人形上岸，发现斯缇科西亚已成死城。化名海瑟音，成为刻律德菈身侧“一尾游鱼”。</p>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「律法」火种 · 塔兰顿</div>
+          <div class="heir-name">刻律德菈 · 凯撒</div>
+          <div class="heir-title">执棋的君主 · 奥赫玛的女皇</div>
+          <p class="heir-text">以永远保持幼年外表为代价换取“黄金血”，从政治棋子蜕变为统治者。她联合黄金裔，开启了<strong>第一次逐火之旅</strong>。统治手段强硬，肃清元老院。第一次逐火之旅失败后，最终让海瑟音杀死自己，但记忆被保留了下来。</p>
+          <div class="heir-oracle">“这绝非终点，翁法罗斯的征途，当是银河群星。”</div>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「门径」火种 · 雅努斯</div>
+          <div class="heir-name">缇里西庇俄丝 · 缇宝</div>
+          <div class="heir-title">命运的三子 · 雅努萨波利斯的圣女</div>
+          <p class="heir-text">窃夺「门径」火种的黄金裔。她背负火种逃离门城，灵魂分裂成千片，化为千个缇宝，借助百界门在世间四处奔走，将救世的讯息传递给大地，同时寻找能够背负火种的黄金裔。目前只剩下三位：缇宝、缇安、缇宁。</p>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「岁月」火种 · 欧洛尼斯</div>
+          <div class="heir-name">长夜月 · Evernight</div>
+          <div class="heir-title">隐秘的陌客 · 隐匿「岁月」火种的黄金裔</div>
+          <p class="heir-text">
+            “自那影中而来的记忆之子长夜月，隐匿「岁月」火种的黄金裔，你要掀起「忘却」的浪潮，守护镜中人的心愿。”
+            长夜月的本体源自三月七深层执念与“长夜”力量，视守护三月七与开拓旅途为最高使命。三月七昏迷后，意识来到翁法罗斯的过往；为了保护即将抵达的开拓者与丹恒，她同意献出记忆与身体控制权，长夜月由此融合记忆、释放力量并现身。
+          </p>
+          <div class="heir-oracle">“翁法罗斯的三月，是属于永夜之帷的时间……就以‘长夜月’这个名字，来称呼这具化身——‘她’的影子吧。”</div>
+        </div>
+
+        <div class="heir">
+          <div class="heir-flame">「负世」火种 · 刻法勒</div>
+          <div class="heir-name">白厄 · 卡厄斯兰那</div>
+          <div class="heir-title">无名的英雄 · 负火的囚徒</div>
+          <p class="heir-text">来自哀丽秘榭，逐火之旅的接任领导者。承载「负世」火种，在永劫回归中反复杀死同伴、收集火种、阻止铁墓诞生。他不是唯一重要的黄金裔，但他是那个在每一次循环中都做出相同选择的人。</p>
+          <div class="heir-oracle">“众人将与一人离别，惟其人将觐见奇迹。”</div>
+        </div>
+
+        <div class="heir is-variable">
+          <div class="heir-flame">「大地」火种 · 吉奥里亚</div>
+          <div class="heir-name">丹恒 · 腾荒</div>
+          <div class="heir-title">腾飞的荒龙 · 捍卫「大地」火种的黄金裔</div>
+          <p class="heir-text">
+            “无名客丹恒，捍卫「大地」火种的黄金裔，你要扶八荒之将倾，将地上生灵送往远方的天地。”
+            丹恒是三位外来变量之一。在最终循环中，他以伏龙的身躯支撑破碎的大地，忍耐千年苦痛。
+          </p>
+          <div class="heir-oracle">“百川归海，群山合鸣，不朽的道途将绵延万里。”</div>
+          <div class="heir-variable-tag">外来变量 · 天外</div>
+        </div>
+
+      </div>
+
+      <p style="margin-top:1.4rem; font-size:0.7rem; color:rgba(236,230,220,0.22); font-family:var(--font-mono); letter-spacing:0.03em; line-height:1.85;">
+        关于昔涟：她以“迷迷”的形态陪伴开拓者，是<strong>第十三泰坦德谬歌</strong>——那个被从十二泰坦序列中删除的创世之泰坦。她与卡厄斯兰那共同铸就了永劫回归的死循环；而她三千余万次向德谬歌讲述的故事，让“翁法罗斯之心”学会了爱。
+      </p>
+    </section>
+  </div>
+  <footer class="site-footer">翁法罗斯 · 黄金裔 · 非官方同人设计</footer>
+</div>
+
+<!-- ==================== 白厄页 ==================== -->
+<div class="page" id="page-phainon">
+  <header class="page-hero">
+    <div class="container">
+      <div class="page-eyebrow">One Among Them</div>
+      <h1 class="page-title">白厄 · 负火的囚徒</h1>
+      <div class="page-subtitle">PHAINON / KHASLANA · THE PRISONER OF THE NEGATIVE WORLD</div>
+      <p class="page-lead">
+        他是黄金裔中的一个。不是全部。但他站的位置，恰好是所有人目光之外、风暴最近的那一格。
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="section">
+      <div class="phainon-layout">
+        <div class="phainon-side">
+          <div class="phainon-name">白厄</div>
+          <div class="phainon-alias">卡厄斯兰那 · Khaslana</div>
+          <div class="phainon-tags">
+            <span>「负世」火种</span><span>哀丽秘榭</span><span>奥赫玛</span><span>无名的英雄</span><span>毁灭 · 物理</span>
+          </div>
+          <p class="phainon-quote">
+            <strong>“但倘若黎明从不存在，就让怒火燃尽此身，化作明日的烈阳。”</strong><br><br>
+            他出身哀丽秘榭，是最早在翁法罗斯对开拓者表示善意的黄金裔之一。在危机四伏的时刻，他始终挺身而出，为众人挡下风雨。
+          </p>
+        </div>
+
+        <div class="phainon-body">
+          <p>
+            白厄原本是哀丽秘榭的普通居民，一个曾在麦田中幻想成为英雄的少年。故乡被黑衣剑士摧毁，父母为救他而死。他加入逐火之旅，与万敌、主角、丹恒一同击败纷争泰坦尼卡多利，又与主角、丹恒、风堇一同击败天空泰坦艾格勒。归来后阿格莱雅遇刺，他接替她领导逐火之旅。
+          </p>
+          <p>
+            当预言“众人将与一人离别”应验，获得负世火种的白厄来到创世涡心，遭遇了一直在阻止逐火之旅的<strong>盗火行者</strong>。他击碎对方的面具，认出那张支离破碎的脸正是自己——然后读取了记忆，得知了翁法罗斯的真相：这个世界是“帝皇权杖”内部的模拟世界，一旦重塑完成，铁墓便会诞生。而他和同伴，只是权杖用来推演世界走向的“十二因子”。
+          </p>
+          <p>
+            当前已是第<strong>33550336</strong>次轮回。在永劫回归开始之前，最初的白厄卡厄斯兰那与昔涟约定，由他杀死昔涟，引来记忆星神浮黎的瞥视，铸就死循环。此后每一世的白厄，被迫杀死毫不知情的昔日同伴，收集火种存入自身，等待外界的变数。卡厄斯兰那最久的躯体最终在火种的重压下崩溃，他向每一个未来的自己揭示真相，而<strong>每一位白厄都做出了与他相同的选择</strong>。
+          </p>
+          <p>
+            这一次，变数是开拓者。白厄将开拓者送回轮回起点，由其寻找消除铁墓的方法。随后他倾尽历代轮回累积的力量，与毁灭星神纳努克及其党羽一搏。他最终败北而被铁墓吸收，但在被同化之前销毁了自己的数据，避免了后续轮回；在铁墓内部，他的抵抗力量抑制了黑潮，延缓了黑潮的完成。
+          </p>
+          <p>
+            而德谬歌，那个被他称作“忆灵”的存在，曾在他幼年时留下心中的英雄与神谕：<strong>“汝将肩负骄阳，直至灰白的黎明显著。”</strong> 她无法把他心中的英雄捏成开拓者的模样，只能把祝福留给他——“走下去……背负这个世界……直到……灰白的英雄……无名的救世主……带来黎明……”
+          </p>
+
+          <div class="phainon-dual">
+            <div class="dual">
+              <div class="dual-tag">Phase I · 白衣的少年</div>
+              <div class="dual-name">哀丽秘榭的战士</div>
+              <p class="dual-text">阳光、可靠，相信故事会有圆满结局。阿格莱雅说：“接纳他人的愿望，并将其化作己身之心愿——并非所有的英雄都拥有如此空白的底色。”</p>
+            </div>
+            <div class="dual">
+              <div class="dual-tag">Phase II · 卡厄斯兰那</div>
+              <div class="dual-name">负火的囚徒</div>
+              <p class="dual-text">日轮悬在脑后，非对称的羽翼一金一紫，金色伤疤取代了少年洁净的脸。缇宝说：“总觉得他背负了太多东西……一个人扛下所有真是坏习惯呀。”</p>
+            </div>
+          </div>
+
+          <div class="cycle-inline">
+            <div class="cycle-num">33550336</div>
+            <div class="cycle-note">
+              永劫回归的轮回次数。一个完全数，也是一个“完美容器”被反复填入、反复碾碎的证据。他是电信号序列中的一员，也是那个在每一次循环中做出相同选择的人。
+            </div>
+          </div>
+
+          <p style="margin-top:1.4rem;">
+            但白厄的故事之所以成立，恰恰是因为他不是一个人。哀丽秘榭回不去了，奥赫玛给了他第二个家；万敌在悬锋城殿后，遐蝶独自走向冥界，那刻夏掏出火种后死去，风堇以身补天，阿格莱雅用金线撑起了整场征程的骨架。逐火之旅的同伴们各有各的火焰，而他只是走在其中，把「负世」两个字放进自己的行囊。翁法罗斯需要英雄，但翁法罗斯从来不只需要一个英雄。
+          </p>
+
+          <p style="margin-top:1rem; font-size:0.72rem; color:rgba(236,230,220,0.22);">
+            最终，铁墓被消灭，权杖被摧毁，翁法罗斯化为星尘。白厄与其他黄金裔的经历被完整保存于书籍《如我所书》中。黑塔确认，翁法罗斯与黄金裔终将以此为基础在宇宙中重生为真实存在——时间可能是一年，也可能是一万年后。
+          </p>
+
+          <div class="voices">
+            <div class="voice"><span class="voice-from">昔涟</span>“那在哀丽秘榭的田野中奔跑的，向着太阳欢笑的孩子……依旧还是他，对吧？命运已经追不上他啦。”</div>
+            <div class="voice"><span class="voice-from">万敌</span>“我曾与他几番交手，鏖战数十个日夜不分胜负。我知晓这男人的强大，正因如此，他才有资格直视我的后背。”</div>
+            <div class="voice"><span class="voice-from">遐蝶</span>“失去越多的人，寻回一切的渴望便会越坚定……也许这便是他会带领世人行至最后的原因。”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer class="site-footer">翁法罗斯 · 白厄 · 非官方同人设计</footer>
+</div>
+
+<!-- ==================== 喜爱页（纯文本与图片展示） ==================== -->
+<div class="page" id="page-love">
+  <div class="container" style="padding-top: 5rem; padding-bottom: 4rem;">
+    <div class="love-section">
+      
+      <!-- 纯文本正文（无任何多余标题与装饰） -->
+      <div class="love-text" style="margin-bottom: 3rem;">
+        <p>作为一个白厄厨，以下是我的厨力展示。</p>
+      </div>
+
+      <!-- 图片画廊 -->
+      <div class="gallery">
+        <img src="bai1.jpg" alt="白厄Q版亚克力立牌" class="long-shot">
+        <img src="bai2.jpg" alt="白厄流沙亚克力砖">
+        <img src="bai3.jpg" alt="白厄常服大亚克力立牌" class="long-shot">
+        <img src="bai4.jpg" alt="白厄镭射票根">
+        <img src="bai5.jpg" alt="白厄相框流沙摆件">
+        <img src="bai6.jpg" alt="迷迷毛绒玩偶">
+        <img src="bai7.jpg" alt="白厄满命星魂截图">
+        <img src="bai8.jpg" alt="白厄专武满级截图">
+      </div>
+
+    </div>
+  </div>
+  <footer class="site-footer">翁法罗斯 · 喜爱 · 非官方同人设计</footer>
+</div>
+
+<script>
+  // ===== 粒子背景 =====
+  (function () {
+    const canvas = document.getElementById('dust-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w, h, pts = [];
+    const N = 32;
+    function resize() { w = canvas.width = innerWidth; h = canvas.height = innerHeight; }
+    function make(init) {
+      return {
+        x: Math.random() * w, y: init ? Math.random() * h : h + 40,
+        r: Math.random() * 1.0 + 0.3,
+        vy: -(Math.random() * 0.18 + 0.05),
+        vx: (Math.random() - 0.5) * 0.08,
+        a: Math.random() * 0.3 + 0.06,
+        hue: Math.random() > 0.78 ? 38 : 32,
+        ph: Math.random() * Math.PI * 2
+      };
+    }
+    function init() { pts = []; for (let i = 0; i < N; i++) pts.push(make(true)); }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.008 + p.ph) * 0.07;
+        p.a += (Math.random() - 0.5) * 0.005;
+        if (p.y < -30 || p.x < -30 || p.x > w + 30) { pts[i] = make(false); continue; }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+        ctx.fillStyle = `hsla(${p.hue},48%,56%,${Math.max(0.02, Math.min(0.32, p.a))})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    addEventListener('resize', () => { resize(); init(); });
+    resize(); init(); draw();
+  })();
+
+  // ===== 页面路由 (Hash 切换) =====
+  (function () {
+    const pages = {
+      home: document.getElementById('page-home'),
+      world: document.getElementById('page-world'),
+      titans: document.getElementById('page-titans'),
+      cities: document.getElementById('page-cities'),
+      heirs: document.getElementById('page-heirs'),
+      phainon: document.getElementById('page-phainon'),
+      love: document.getElementById('page-love')
+    };
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    function route() {
+      let hash = (location.hash || '#home').replace('#', '');
+      if (!pages[hash]) hash = 'home';
+      
+      Object.keys(pages).forEach(key => {
+        pages[key].classList.toggle('active', key === hash);
+      });
+      
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.dataset.page === hash);
+      });
+      
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    window.addEventListener('hashchange', route);
+    route();
+  })();
+</script>
+
+</body>
+</html>
